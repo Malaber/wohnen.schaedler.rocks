@@ -68,7 +68,7 @@
     "gallery-keller": "Kellerraum mit Fenster zum Stellplatz"
   },
   "photoCrops": {
-    "cover": [50, 64],
+    "cover": [50, 58],
     "interior": [50, 54],
     "bath": [50, 44],
     "extra": [50, 57]
