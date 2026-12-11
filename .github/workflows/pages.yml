@@ -15,6 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out Exposé Studio renderer
+        uses: actions/checkout@v4
+        with:
+          repository: Malaber/tools
+          ref: ad8284acb65d6067cdc7da71f8af035e913b0850
+          path: .expose-studio
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -2,10 +2,16 @@
 
 Static property listings for https://wohnen.schaedler.rocks/.
 
-- `lindenbaum/`: property listing, original photos, print stylesheet and interactive photo gallery.
-- `scripts/build.py`: copies listings into `dist/`, optimizes photos without EXIF metadata and creates the messenger preview from the actual cover photo. Original photo blobs remain unchanged in Git.
-- GitHub Actions builds PRs and deploys `main` only. In Settings → Pages select GitHub Actions and set custom domain `wohnen.schaedler.rocks`. DNS CNAME `wohnen` → `malaber.github.io.`. Enable HTTPS after certificate issuance.
-- Local preview: `python -m pip install Pillow==11.3.0 && python scripts/build.py && python -m http.server --directory dist 8000` (DejaVu fonts required, available on Ubuntu runners).
-- Add further listings as root-level folders with an `index.html`; add a link on the root overview.
+## Edit the Lindenbaum exposé
 
-Before advertising: add confirmed contact details and any required energy certificate details. Costs not yet supplied are explicitly marked open. Photos show the completion stage; kitchen installation is not pictured. No invented floor plan.
+- `lindenbaum/expose.json` contains the listing information, image assignments, captions and crop positions. Photo paths refer to original JPEGs in `lindenbaum/images/`.
+- Print and web layout, gallery behavior and the favicon come from [Exposé Studio](https://tools.malaber.de/expose/) in [Malaber/tools](https://github.com/Malaber/tools/tree/main/expose). For layout changes, edit the Studio template and update the generator commit pinned in the Pages workflow.
+- With Node.js 24 and Python installed, run `python -m pip install Pillow==11.3.0`, then `python scripts/build.py --studio /path/to/tools`. To match GitHub Actions, check out the generator commit pinned in `.github/workflows/pages.yml`. Serve the result using `python -m http.server --directory dist 8000`.
+- To edit with the browser UI, append `--portable-json /tmp/lindenbaum.json` to the build command and import that JSON into Studio. The portable copy embeds the optimized photos. Save changes to the corresponding fields in the repository JSON.
+- Add other listings as root-level folders containing `expose.json` and an `images/` directory. The overview lists them by folder name and uses the first one's photo and facts for link previews.
+
+## Pages deployment
+
+GitHub Actions builds PRs and deploys `main` to GitHub Pages. The build optimizes photos without EXIF metadata and publishes the HTML, optimized assets and static Open Graph metadata. The repository holds the source JSON and original pictures. The root overview and listing have distinct canonical URLs and can reuse the same preview JPEG.
+
+In Settings → Pages, use GitHub Actions as the source, set the custom domain to `wohnen.schaedler.rocks`, and enable HTTPS. The DNS CNAME for `wohnen` points to `malaber.github.io.`.
