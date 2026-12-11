@@ -21,7 +21,23 @@
 <h2 id="rundgang-title">Virtueller 3D-Rundgang</h2>
 <noscript><p class="note">Aktiviere JavaScript für den interaktiven Rundgang.</p></noscript>
 <p class="note">Starte im Eingangsflur und erkunde die Wohnung selbst oder mit der geführten Tour. Die Möblierung zeigt ein Einrichtungsbeispiel. Die Einbauküche ist Teil des Mietangebots.</p>
-<div class="viewer"><div class="viewer-controls"><label>Ansicht<select data-mode><option value="3d">3D</option><option value="2d">2D</option><option value="walk" selected>Rundgang</option></select></label><label>Möblierung<select data-furnishing><option value="furnished">Möbliert (Beispiel)</option><option value="fixed" selected>Nur Einbauten</option></select></label><label>Wände<select data-walls><option value="cutaway">Schnitt</option><option value="full">Voll</option><option value="none">Ohne</option></select></label><label>Drehung<input data-angle type="range" min="0" max="360" value="45"></label><label>Neigung<input data-elevation type="range" min="15" max="80" value="34"></label></div><div data-model-view><img src="images/rundgang-eingang.webp" alt="Blick aus dem Eingangsflur in den Wohnbereich" width="1000" height="650" loading="lazy" decoding="async"></div><div class="walk-controls" data-walk-controls hidden>
+<div class="viewer"><div class="viewer-controls">
+<fieldset class="viewer-choice" data-mode>
+  <legend>Ansicht</legend>
+  <div class="viewer-choice-options">
+    <label><input type="radio" name="rundgang-mode" value="2d"><span>2D</span></label>
+    <label><input type="radio" name="rundgang-mode" value="3d"><span>3D</span></label>
+    <label><input type="radio" name="rundgang-mode" value="walk" checked><span>Rundgang</span></label>
+  </div>
+</fieldset>
+<fieldset class="viewer-choice" data-furnishing>
+  <legend>Möblierung</legend>
+  <div class="viewer-choice-options">
+    <label><input type="radio" name="rundgang-furnishing" value="fixed" checked><span>Nur Einbauten</span></label>
+    <label><input type="radio" name="rundgang-furnishing" value="furnished"><span>Möbliert</span></label>
+  </div>
+</fieldset>
+<label>Wände<select data-walls><option value="cutaway">Schnitt</option><option value="full">Voll</option><option value="none">Ohne</option></select></label><label>Drehung<input data-angle type="range" min="0" max="360" value="45"></label><label>Neigung<input data-elevation type="range" min="15" max="80" value="34"></label></div><div data-model-view><img src="images/rundgang-eingang.webp" alt="Blick aus dem Eingangsflur in den Wohnbereich" width="910" height="592" loading="lazy" decoding="async"></div><div class="walk-controls" data-walk-controls hidden>
     <div class="walk-options">
       <button data-tour type="button" hidden>Tour starten</button>
       <button data-reset-walk type="button">Zum Start</button>

@@ -1256,8 +1256,9 @@ function attachViewer(root,p){
  let frame=0;
  const draw=()=>{
    frame=0;
-   const mode=controls.mode.value, walking=mode==='walk';
-   const model=controls.furnishing.value==='fixed'?fixed:p.model;
+   const selected = control => control.querySelector('input:checked')?.value ?? control.value;
+   const mode = selected(controls.mode), walking = mode === 'walk';
+   const model = selected(controls.furnishing) === 'fixed' ? fixed : p.model;
    for(const name of ['angle','walls','elevation']) controls[name].disabled=walking;
    if(walking) walk.show(model);
    else {
