@@ -1,4 +1,4 @@
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {copyFile,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {dirname,join,basename} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -19,8 +19,21 @@ for(const [slug,preview] of Object.entries(previews)){
   assetNames[key]=basename(path,'.jpg');
  }
  const ready=normalizeProject({...project,photos});
- const files=await buildWebsiteFiles(ready,css,{
-  assetNames,
+ const walkthrough=await readFile(join(slug,'rundgang.html'),'utf8').catch(error=>{
+  if(error.code==='ENOENT')return '';
+  throw error;
+ });
+ const onlineSections=[];
+ let extraStyles='';
+ if(walkthrough){
+  onlineSections.push({id:'rundgang',label:'Rundgang',html:walkthrough});
+  extraStyles=await readFile(join(slug,'rundgang.css'),'utf8');
+  for(const path of ['rundgang.js','images/rundgang-eingang.webp']){
+   await copyFile(join(slug,path),join(destination,path));
+  }
+ }
+ const files=await buildWebsiteFiles(ready,css+'\n'+extraStyles,{
+  assetNames,onlineSections,
   previewName:basename(preview,'.jpg'),
   shareImage:()=>readFile(join(destination,preview))
  });
