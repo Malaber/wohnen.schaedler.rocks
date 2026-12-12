@@ -118,7 +118,7 @@
       "w": 2.645,
       "d": 4.08,
       "h": 0,
-      "color": "#a9a69e",
+      "color": "#dec6a4",
       "material": "deck"
     },
     {
@@ -442,6 +442,32 @@
       "header": 2.5
     },
     {
+      "kind": "custom",
+      "label": "Wohnungseingang · offener Türflügel",
+      "x": 0.1405,
+      "y": 2.0885,
+      "w": 0.92,
+      "d": 0.055,
+      "h": 2.025,
+      "color": "#e6e1d8",
+      "rotation": 8,
+      "z": 0.015,
+      "fixed": true
+    },
+    {
+      "kind": "custom",
+      "label": "Wohnungseingang · Drücker",
+      "x": 0.9169,
+      "y": 2.1157,
+      "w": 0.11,
+      "d": 0.105,
+      "h": 0.028,
+      "color": "#898d90",
+      "rotation": 8,
+      "z": 1.005,
+      "fixed": true
+    },
+    {
       "kind": "door",
       "label": "Tür zum Abstellraum",
       "x": 1.69,
@@ -453,6 +479,32 @@
       "header": 2.5
     },
     {
+      "kind": "custom",
+      "label": "Abstellraum · offener Türflügel",
+      "x": 2.5044,
+      "y": 2.0683,
+      "w": 0.85,
+      "d": 0.055,
+      "h": 2.025,
+      "color": "#f3efe7",
+      "rotation": 37,
+      "z": 0.015,
+      "fixed": true
+    },
+    {
+      "kind": "custom",
+      "label": "Abstellraum · Drücker",
+      "x": 3.146,
+      "y": 2.2479,
+      "w": 0.11,
+      "d": 0.105,
+      "h": 0.028,
+      "color": "#898d90",
+      "rotation": 37,
+      "z": 1.005,
+      "fixed": true
+    },
+    {
       "kind": "door",
       "label": "Tür zum Bad",
       "x": 0.26,
@@ -462,6 +514,32 @@
       "h": 2.08,
       "color": "#4a4b49",
       "header": 2.5
+    },
+    {
+      "kind": "custom",
+      "label": "Bad · offener Türflügel",
+      "x": -0.182,
+      "y": 3.6125,
+      "w": 0.93,
+      "d": 0.055,
+      "h": 2.025,
+      "color": "#f3efe7",
+      "rotation": -90,
+      "z": 0.015,
+      "fixed": true
+    },
+    {
+      "kind": "custom",
+      "label": "Bad · Drücker",
+      "x": 0.228,
+      "y": 3.2075,
+      "w": 0.11,
+      "d": 0.105,
+      "h": 0.028,
+      "color": "#898d90",
+      "rotation": -90,
+      "z": 1.005,
+      "fixed": true
     },
     {
       "kind": "door",
@@ -484,6 +562,32 @@
       "h": 2.08,
       "color": "#bda07b",
       "header": 2.5
+    },
+    {
+      "kind": "custom",
+      "label": "Schlafzimmer · offener Türflügel",
+      "x": 5.16,
+      "y": 5.1375,
+      "w": 0.81,
+      "d": 0.055,
+      "h": 2.025,
+      "color": "#f3efe7",
+      "rotation": 90,
+      "z": 0.015,
+      "fixed": true
+    },
+    {
+      "kind": "custom",
+      "label": "Schlafzimmer · Drücker",
+      "x": 5.51,
+      "y": 5.4325,
+      "w": 0.11,
+      "d": 0.105,
+      "h": 0.028,
+      "color": "#898d90",
+      "rotation": 90,
+      "z": 1.005,
+      "fixed": true
     },
     {
       "kind": "window",
@@ -531,6 +635,30 @@
     },
     {
       "kind": "window",
+      "label": "Balkontür · offener Glasflügel",
+      "x": 8.33,
+      "y": 3.774,
+      "w": 0.945,
+      "d": 0.085,
+      "h": 2.16,
+      "color": "#f6f5ee",
+      "z": 0,
+      "panes": 1
+    },
+    {
+      "kind": "custom",
+      "label": "Balkontür · Griff",
+      "x": 8.38,
+      "y": 3.744,
+      "w": 0.055,
+      "d": 0.1,
+      "h": 0.09,
+      "color": "#7e8388",
+      "z": 0.98,
+      "fixed": true
+    },
+    {
+      "kind": "window",
       "label": "Schlafzimmerfenster · bodentief",
       "x": 9.175,
       "y": 5.025,
@@ -575,6 +703,43 @@
     },
     {
       "kind": "furniture",
+      "label": "Balkon · Bistrotisch",
+      "x": 11.12,
+      "y": 2.12,
+      "w": 0.63,
+      "d": 0.6,
+      "h": 0.74,
+      "color": "#b99671",
+      "asset": "table",
+      "fixed": false
+    },
+    {
+      "kind": "furniture",
+      "label": "Balkon · Stuhl Nord",
+      "x": 11.2,
+      "y": 1.55,
+      "w": 0.47,
+      "d": 0.48,
+      "h": 0.81,
+      "color": "#a69a80",
+      "rotation": 180,
+      "asset": "chairCushion",
+      "fixed": false
+    },
+    {
+      "kind": "furniture",
+      "label": "Balkon · Stuhl Süd",
+      "x": 11.2,
+      "y": 2.77,
+      "w": 0.47,
+      "d": 0.48,
+      "h": 0.81,
+      "color": "#a69a80",
+      "asset": "chairCushion",
+      "fixed": false
+    },
+    {
+      "kind": "furniture",
       "label": "Regal Abstellkammer",
       "x": 1.1,
       "y": 0.26,
@@ -588,15 +753,15 @@
     },
     {
       "kind": "furniture",
-      "label": "Garderobenschrank",
-      "x": 1.53,
-      "y": 3.47,
-      "w": 1.19,
-      "d": 0.58,
-      "h": 2,
+      "label": "Wäschetrockner Abstellkammer",
+      "x": 1.105,
+      "y": 0.89,
+      "w": 0.6,
+      "d": 0.6,
+      "h": 0.85,
       "color": "#f3f0e9",
-      "rotation": 180,
-      "asset": "bookcaseClosedDoors",
+      "rotation": 90,
+      "asset": "bathFrontWasher",
       "fixed": false
     },
     {
@@ -727,6 +892,30 @@
       "color": "#b08c67",
       "rotation": 0,
       "asset": "cabinetTelevisionDoors",
+      "fixed": false
+    },
+    {
+      "kind": "custom",
+      "label": "Fernseher an der Wand",
+      "x": 7.06,
+      "y": 4.526,
+      "w": 1.34,
+      "d": 0.074,
+      "h": 0.774,
+      "color": "#222225",
+      "z": 1.04,
+      "fixed": false
+    },
+    {
+      "kind": "custom",
+      "label": "Fernseher · Bildschirm",
+      "x": 7.078,
+      "y": 4.518,
+      "w": 1.304,
+      "d": 0.051,
+      "h": 0.734,
+      "color": "#30353d",
+      "z": 1.062,
       "fixed": false
     },
     {
