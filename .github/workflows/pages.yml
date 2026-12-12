@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Malaber/tools
-          ref: 45144259ad432f0f419d786ee1375ee16a514576
+          ref: 83057757bd7aad7dab43043f42f855937d53ed3c
           path: .expose-studio
           persist-credentials: false
       - uses: actions/setup-node@v4

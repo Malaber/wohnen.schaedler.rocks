@@ -18,20 +18,12 @@
     <label><input type="radio" name="rundgang-furnishing" value="furnished"><span>Möbliert</span></label>
   </div>
 </fieldset>
-<label>Wände<select data-walls><option value="cutaway">Schnitt</option><option value="full">Voll</option><option value="none">Ohne</option></select></label><label>Drehung<input data-angle type="range" min="0" max="360" value="45"></label><label>Neigung<input data-elevation type="range" min="15" max="80" value="34"></label></div><div data-model-view><img src="images/rundgang-eingang.webp" alt="Blick aus dem Eingangsflur in den Wohnbereich" width="910" height="592" loading="lazy" decoding="async"></div><div class="walk-controls" data-walk-controls hidden>
-    <div class="walk-options">
-      <button data-tour type="button" hidden>Tour starten</button>
-      <button data-reset-walk type="button">Zum Start</button>
-      <button data-expand-walk type="button" aria-pressed="false">Ansicht vergrößern</button>
-    </div>
-    <div class="walk-directions" role="group" aria-label="Bewegung">
-      <button data-move="left" type="button" aria-label="Nach links gehen">←</button>
-      <button data-move="forward" type="button" aria-label="Vorwärts gehen">↑</button>
-      <button data-move="back" type="button" aria-label="Rückwärts gehen">↓</button>
-      <button data-move="right" type="button" aria-label="Nach rechts gehen">→</button>
-    </div>
-    <p class="walk-help">Zum Umsehen ziehen. Zum Gehen WASD oder die Richtungstasten unter der Ansicht nutzen.</p>
-    <p class="walk-status" data-walk-status role="status"></p>
-  </div></div>
+<label hidden>Wände<select data-walls><option value="cutaway">Schnitt</option><option value="full">Voll</option><option value="none">Ohne</option></select></label>
+<label hidden>Drehung<input data-angle type="range" min="0" max="360" value="45"></label>
+<label hidden>Neigung<input data-elevation type="range" min="15" max="80" value="34"></label>
+</div>
+<div data-model-view><img src="images/rundgang-eingang.webp" alt="Blick aus dem Eingangsflur in den Wohnbereich" width="910" height="592" loading="lazy" decoding="async"></div>
+{{walkControls}}
+</div>
 </section>
-<script src="rundgang.js" defer></script>
+<script src="{{walkScript}}" defer></script>

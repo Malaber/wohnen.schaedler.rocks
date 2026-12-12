@@ -1,166 +1,24 @@
 #rundgang .viewer {
   padding: clamp(8px, 2vw, 14px);
-  border: 1px solid #e1dfdb;
-  border-radius: 8px;
+  border-color: #e1dfdb;
   background: #f7f6f3;
 }
-#rundgang .viewer-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  margin-bottom: 12px;
+#rundgang .viewer.walk-expanded {
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  border: 0;
 }
-#rundgang .viewer-controls label {
-  display: grid;
-  gap: 3px;
-  min-width: 90px;
-  flex: 1;
-  font-size: 13px;
-  font-weight: 650;
-}
-#rundgang .viewer-controls label:has(:disabled) {display: none}
-#rundgang select {
-  min-height: 38px;
-  padding: 5px 8px;
-  border: 1px solid #d5d2cd;
-  border-radius: 5px;
-  background: white;
-  color: inherit;
-  font: inherit;
-}
-#rundgang input[type="range"] {accent-color: #9c7d11}
 #rundgang [data-model-view] {
-  overflow: hidden;
   border-radius: 5px;
   background: #f2f1ed;
 }
-#rundgang [data-model-view] :is(canvas, svg, img) {
+#rundgang [data-model-view] img {
   display: block;
   width: 100%;
   height: auto;
 }
-#rundgang :is(select, input, .walking-view):focus-visible {
-  outline: 3px solid #987600;
-  outline-offset: 3px;
-}
-#rundgang .walking-view {cursor: grab;touch-action: none}
-#rundgang .walking-view:active {cursor: grabbing}
-#rundgang .walk-controls {
-  display: grid;
-  gap: 8px;
-  padding-top: 12px;
-}
-#rundgang .walk-controls[hidden],
-#rundgang .walk-options button[hidden],
-#rundgang .walk-status:empty {display: none}
-#rundgang :is(.walk-options, .walk-directions) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-#rundgang .walk-controls button {
-  min-height: 44px;
-  padding: 6px 11px;
-  border: 1px solid #ccc9c2;
-  border-radius: 5px;
-  background: white;
-  color: #242424;
-  font-size: 13px;
-  font-weight: 650;
-}
-#rundgang .walk-options button:first-child {
+#rundgang [data-tour] {
   border-color: var(--ink);
   background: var(--ink);
   color: white;
-}
-#rundgang .walk-directions button {min-width: 44px;touch-action: none}
-#rundgang :is(.walk-help, .walk-status) {margin: 0;color: var(--muted);font-size: 13px}
-body:has(#rundgang .walk-expanded) {overflow: hidden}
-#rundgang .viewer.walk-expanded {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  overflow: auto;
-  border: 0;
-  border-radius: 0;
-  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
-    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-}
-#rundgang .walk-expanded > :not(.walking-view, .walk-controls) {display: none}
-#rundgang .walk-expanded .walking-view {flex: 1;min-height: 0}
-#rundgang .walk-expanded .walking-view canvas {height: 100%;object-fit: contain}
-
-@media (min-width: 600px) and (max-height: 540px) {
-  #rundgang .viewer.walk-expanded {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(164px, 26vw, 215px);
-    grid-template-rows: minmax(0, 1fr);
-    gap: 12px;
-  }
-  #rundgang .walk-expanded .walk-controls {align-content: center;padding: 0}
-}
-
-#rundgang .viewer-controls .viewer-choice {
-  flex: 1 1 243px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-#rundgang .viewer-choice legend {
-  padding: 0;
-  margin-bottom: 4px;
-  font-size: 13px;
-  font-weight: 700;
-}
-#rundgang .viewer-choice-options {
-  display: flex;
-  gap: 3px;
-  padding: 3px;
-  border: 1px solid #d5d2cd;
-  border-radius: 24px;
-  background: #eeece7;
-}
-#rundgang .viewer-choice-options label {
-  position: relative;
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0;
-}
-#rundgang .viewer-choice-options input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-#rundgang .viewer-choice-options span {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-height: 44px;
-  padding: 5px 8px;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  line-height: 1.15;
-  text-align: center;
-}
-#rundgang .viewer-choice-options input:hover + span {background: #fff}
-#rundgang .viewer-choice-options input:checked + span {
-  border-color: #9c7d11;
-  background: var(--accent, #efc326);
-  color: #242424;
-}
-#rundgang .viewer-choice-options input:focus-visible + span {
-  outline: 2px solid #3b3219;
-  outline-offset: -4px;
-}
-@media (forced-colors: active) {
-  #rundgang .viewer-choice-options input:checked + span {border-color: Highlight}
-  #rundgang .viewer-choice-options input:focus-visible + span {outline-color: CanvasText}
 }
