@@ -1,10 +1,14 @@
+import {createHash} from 'node:crypto';
 import {copyFile,readFile,mkdir,writeFile} from 'node:fs/promises';
 import {dirname,join,basename} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const [studio,previewPaths,portableOutput]=process.argv.slice(2);
-const {normalizeProject,escape}=await import(pathToFileURL(join(studio,'expose/core.js')));
+const {normalizeProject,escape,attachViewer}=await import(pathToFileURL(join(studio,'expose/core.js')));
 const {buildWebsiteFiles,shareDetails,socialMetadata}=await import(pathToFileURL(join(studio,'expose/website.js')));
+const {normalizeModel}=await import(pathToFileURL(join(studio,'floor-planner/model.js')));
+const {standaloneSceneScript}=await import(pathToFileURL(join(studio,'floor-planner/scene.js')));
+const {isFitting,walkthroughModel,walkableArea,attachWalkthrough,walkthroughMarkup}=await import(pathToFileURL(join(studio,'floor-planner/walkthrough.js')));
 const css=await readFile(join(studio,'expose/expose.css'),'utf8');
 const previews=JSON.parse(previewPaths);
 const listings=[];
@@ -26,11 +30,30 @@ for(const [slug,preview] of Object.entries(previews)){
  const onlineSections=[];
  let extraStyles='';
  if(walkthrough){
-  onlineSections.push({id:'rundgang',label:'Rundgang',html:walkthrough});
+  const model=normalizeModel(JSON.parse(await readFile(join(slug,'rundgang.json'),'utf8')));
+  const viewer=standaloneSceneScript(model,attachViewer,[isFitting,walkthroughModel,walkableArea,attachWalkthrough]);
+  const data=JSON.stringify({model}).replace(/</g,'\\u003c');
+  const script=`(() => {
+${viewer}
+const section = document.getElementById('rundgang');
+const start = () => attachViewer(section, ${data});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    start();
+  }, {rootMargin:'180px'});
+  observer.observe(section);
+} else start();
+})();\n`;
+  const digest=createHash('sha256').update(script).digest('hex').slice(0,12);
+  const scriptName=`rundgang-${digest}.js`;
+  const html=walkthrough.replace('{{walkControls}}',()=>walkthroughMarkup()).replace('{{walkScript}}',scriptName);
+  onlineSections.push({id:'rundgang',label:'Rundgang',html});
   extraStyles=await readFile(join(slug,'rundgang.css'),'utf8');
-  for(const path of ['rundgang.js','images/rundgang-eingang.webp']){
-   await copyFile(join(slug,path),join(destination,path));
-  }
+  await writeFile(join(destination,scriptName),script);
+  const fallback='images/rundgang-eingang.webp';
+  await copyFile(join(slug,fallback),join(destination,fallback));
  }
  const files=await buildWebsiteFiles(ready,css+'\n'+extraStyles,{
   assetNames,onlineSections,
