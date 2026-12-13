@@ -8,7 +8,8 @@ const {normalizeProject,escape,attachViewer}=await import(pathToFileURL(join(stu
 const {buildWebsiteFiles,shareDetails,socialMetadata}=await import(pathToFileURL(join(studio,'expose/website.js')));
 const {normalizeModel}=await import(pathToFileURL(join(studio,'floor-planner/model.js')));
 const {standaloneSceneScript}=await import(pathToFileURL(join(studio,'floor-planner/scene.js')));
-const {isFitting,walkthroughModel,walkableArea,attachWalkthrough,walkthroughMarkup}=await import(pathToFileURL(join(studio,'floor-planner/walkthrough.js')));
+const {createTour}=await import(pathToFileURL(join(studio,'floor-planner/tour.js')));
+const {walkthroughScripts,walkthroughMarkup,walkableArea,walkthroughModel}=await import(pathToFileURL(join(studio,'floor-planner/walkthrough.js')));
 const css=await readFile(join(studio,'expose/expose.css'),'utf8');
 const previews=JSON.parse(previewPaths);
 const listings=[];
@@ -31,7 +32,12 @@ for(const [slug,preview] of Object.entries(previews)){
  let extraStyles='';
  if(walkthrough){
   const model=normalizeModel(JSON.parse(await readFile(join(slug,'rundgang.json'),'utf8')));
-  const viewer=standaloneSceneScript(model,attachViewer,[isFitting,walkthroughModel,walkableArea,attachWalkthrough]);
+  // Check each tour against both layouts before publishing.
+  if(model.tour) for(const furnished of [false,true]) {
+   const layout=walkthroughModel(model,furnished);
+   createTour(layout,walkableArea(layout));
+  }
+  const viewer=standaloneSceneScript(model,attachViewer,walkthroughScripts);
   const data=JSON.stringify({model}).replace(/</g,'\\u003c');
   const script=`(() => {
 ${viewer}
