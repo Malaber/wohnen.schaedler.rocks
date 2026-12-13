@@ -56,7 +56,8 @@ if ('IntersectionObserver' in window) {
   const scriptName=`rundgang-${digest}.js`;
   const html=walkthrough.replace('{{walkControls}}',()=>walkthroughMarkup()).replace('{{walkScript}}',scriptName);
   onlineSections.push({id:'rundgang',label:'Rundgang',html});
-  extraStyles=await readFile(join(slug,'rundgang.css'),'utf8');
+  const stations=await readFile(join(studio,'floor-planner/stations.css'),'utf8');
+  extraStyles=stations+'\n'+await readFile(join(slug,'rundgang.css'),'utf8');
   await writeFile(join(destination,scriptName),script);
   const fallback='images/rundgang-eingang.webp';
   await copyFile(join(slug,fallback),join(destination,fallback));
